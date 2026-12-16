@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PlantCare AI | Tomato Disease Detection</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+</head><body>
+    <header class="navbar">
+        <a href="/" class="logo">🌿 PlantCare AI</a>
+        <span class="nav-tag">AI Plant Health Assistant</span>
+    </header><main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">SMART AGRICULTURE · HEALTHIER PLANTS</p>
+
+            <h1>Protect Your Tomatoes<br>with <span>AI-Powered Care</span></h1>
+
+            <p class="hero-description">
+                Upload a tomato leaf photo to check for supported diseases
+                and explore possible causes, symptoms, treatments and
+                prevention methods.
+            </p>
+
+            <a href="#detector" class="primary-button">Check a Leaf ↓</a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+            <div class="leaf-circle">🌱</div>
+            <div class="art-caption">Observe · Detect · Protect</div>
+        </div>
+    </section>
+
+    <section class="features">
+        <article class="feature-card">
+            <div class="feature-icon">🔬</div>
+            <h3>AI Detection</h3>
+            <p>Analyze a leaf image using your trained classification model.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">📘</div>
+            <h3>Understand</h3>
+            <p>Learn about common symptoms and possible disease causes.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Take Action</h3>
+            <p>Explore practical management and prevention advice.</p>
+        </article>
+    </section>
+
+    <section class="detector-section" id="detector">
+        <div class="section-heading">
+            <p class="eyebrow">DISEASE CHECKER</p>
+            <h2>Analyze Your Tomato Leaf</h2>
+            <p>For best results, upload a clear photo with the leaf in focus.</p>
+        </div>
+
+        <div class="detector-card">
+            <form id="uploadForm">
+                <label for="imageInput" class="upload-area" id="uploadArea">
+                    <img id="imagePreview" alt="Selected leaf preview" hidden>
+
+                    <div id="uploadPlaceholder">
+                        <div class="upload-icon">📷</div>
+                        <h3>Upload a leaf image</h3>
+                        <p>Click here to browse your device</p>
+                        <span class="file-types">JPG · JPEG · PNG · WEBP · Max 10 MB</span>
+                    </div>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.webp,image/*"
+                        hidden
+                        required
+                    >
+                </label>
+
+                <button type="submit" id="detectButton" class="primary-button detect-button">
+                    🌿 Detect Disease
+                </button>
+            </form>
+
+            <div id="loadingMessage" class="loading-message" hidden>
+                <div class="spinner"></div>
+                <p>Analyzing your leaf... Please wait.</p>
+            </div>
+
+            <div id="errorMessage" class="error-message" role="alert" hidden></div>
+        </div>
+    </section>
+
+    <section id="resultsSection" class="results-section" hidden>
+        <div class="section-heading">
+            <p class="eyebrow">YOUR ANALYSIS</p>
+            <h2>Plant Health Report</h2>
+            <p>Review the prediction and the guidance below.</p>
+        </div>
+
+        <div class="result-summary">
+            <div class="result-image-wrap">
+                <img id="resultImage" alt="Analyzed tomato leaf">
+            </div>
+
+            <div class="result-main">
+                <span class="result-label">MODEL PREDICTION</span>
+                <h2 id="diseaseName">Prediction</h2>
+                <span id="diseaseStatus" class="status-badge"></span>
+
+                <div class="confidence-row">
+                    <span>Prediction score</span>
+                    <strong id="confidenceValue">--%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div id="confidenceBar" class="progress-bar"></div>
+                </div>
+
+                <p class="small-note">
+                    This score is not a guarantee that the prediction is correct.
+                </p>
+            </div>
+        </div>
+
+        <div class="advice-grid">
+            <article class="advice-card">
+                <div class="advice-icon">🦠</div>
+                <h3>Why It Happens</h3>
+                <p id="causeText"></p>
+            </article>
+
+            <article class="advice-card">
+                <div class="advice-icon">🔎</div>
+                <h3>Common Symptoms</h3>
+                <ul id="symptomsList"></ul>
+            </article>
+
+            <article class="advice-card">
+                <div class="advice-icon">🩺</div>
+                <h3>Treatment &amp; Solutions</h3>
+                <ul id="treatmentList"></ul>
+            </article>
+
+            <article class="advice-card">
+                <div class="advice-icon">🛡️</div>
+                <h3>How to Prevent It</h3>
+                <ul id="preventionList"></ul>
+            </article>
+
+            <article id="healthyCareCard" class="advice-card full-width" hidden>
+                <div class="advice-icon">🌱</div>
+                <h3>Healthy Plant Care</h3>
+                <ul id="healthyCareList"></ul>
+            </article>
+        </div>
+
+        <div class="disclaimer">
+            <strong>Important:</strong>
+            <span id="disclaimerText"></span>
+        </div>
+
+        <button id="checkAnotherButton" class="secondary-button">
+            Check Another Leaf
+        </button>
+    </section>
+
+    <section class="supported-section">
+        <div class="section-heading">
+            <p class="eyebrow">SUPPORTED CATEGORIES</p>
+            <h2>What Can the Model Recognize?</h2>
+        </div>
+
+        <div class="disease-chips">
+            <span>🍂 Bacterial Spot</span>
+            <span>🟤 Early Blight</span>
+            <span>🌧️ Late Blight</span>
+            <span>🌿 Healthy Leaf</span>
+        </div>
+
+        <p class="supported-note">
+            The model only recognizes its trained categories. It may not
+            recognize other diseases, pests, nutrient deficiencies or
+            non-tomato leaves correctly.
+        </p>
+    </section>
+</main>
+
+<!-- Developer Footer -->
+<footer class="developer-footer">
+    <p class="footer-brand">🌿 PlantCare AI</p>
+
+    <p class="footer-credit">
+        Developed with <span class="heart">♥</span> by
+        <strong>Mehran Khan</strong>
+    </p>
+
+    <p class="footer-tagline">
+        AI-Powered Plant Disease Detection &amp; Prevention
+    </p>
+
+    <p class="footer-copyright">
+        © 2026 PlantCare AI. All rights reserved.
+    </p>
+</footer>
+
+</body>
+</html>
